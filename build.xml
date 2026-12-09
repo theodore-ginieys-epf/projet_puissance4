@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SuperPuissance4_NetBeans" default="default" basedir=".">
+    <description>Projet Super Puissance 4 - EPF CPO</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>
