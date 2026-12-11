@@ -9,7 +9,7 @@ public class Jeton {
         }
         this.couleur = couleur;
     }
-
+couleur = rouge 
     public String getCouleur() {
         return couleur;
     }
