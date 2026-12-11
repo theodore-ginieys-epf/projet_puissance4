@@ -54,7 +54,91 @@ public class Test1 {
         System.out.println("Ligne disponible colonne 2 : "
                 + plateau.trouverLigneDisponible(1));
                 
-           
+       System.out.println("\nTest de la diagonale");
+
+PlateauDeJeu plateau2 = new PlateauDeJeu();
+
+plateau2.getCellule(0, 0).placerJeton(new Jeton("rouge"));
+plateau2.getCellule(1, 1).placerJeton(new Jeton("rouge"));
+plateau2.getCellule(2, 2).placerJeton(new Jeton("rouge"));
+
+System.out.println(plateau2.aAlignement("rouge"));
+
+plateau2.getCellule(3, 3).placerJeton(new Jeton("rouge"));
+
+System.out.println(plateau2.aAlignement("rouge"));
+System.out.println(plateau2.aAlignement("jaune"));
+
+System.out.println("\nTest apres une victoire");
+
+Partie partie = new Partie("Alice", "Bob", new java.util.Random(0));
+
+partie.poserJeton(0);
+partie.poserJeton(1);
+partie.poserJeton(0);
+partie.poserJeton(1);
+partie.poserJeton(0);
+partie.poserJeton(1);
+partie.poserJeton(0);
+
+System.out.println(partie.getEtat());
+System.out.println(partie.getGagnant().getCouleur());
+System.out.println(partie.poserJeton(2));
+
+System.out.println("\nTest du match nul");
+
+Partie partieNulle = new Partie("Alice", "Bob", new java.util.Random(0));
+
+String[] grille = {
+    "RRJJRRJ",
+    "JJRRJJR",
+    "RRJJRRJ",
+    "JJRRJJR",
+    "RRJJRRJ",
+    "JJRRJJ."
+};
+
+for (int l = 0; l < 6; l++) {
+    for (int c = 0; c < 7; c++) {
+
+        if (grille[l].charAt(c) == 'R') {
+            partieNulle.getPlateau().getCellule(l, c)
+                    .placerJeton(new Jeton("rouge"));
+        }
+
+        if (grille[l].charAt(c) == 'J') {
+            partieNulle.getPlateau().getCellule(l, c)
+                    .placerJeton(new Jeton("jaune"));
+        }
+    }
+}
+
+partieNulle.poserJeton(6);
+
+MainConsole.afficherPlateau(partieNulle.getPlateau());
+
+System.out.println(partieNulle.getEtat());
+System.out.println(partieNulle.getGagnant());
+
+System.out.println("\nTest de cinq jetons alignes");
+
+PlateauDeJeu plateau3 = new PlateauDeJeu();
+
+for (int c = 0; c < 5; c++) {
+    plateau3.getCellule(0, c).placerJeton(new Jeton("rouge"));
+}
+
+System.out.println(plateau3.aAlignement("rouge"));
+
+System.out.println("\nTest diagonale descendante");
+
+PlateauDeJeu plateau4 = new PlateauDeJeu();
+
+for (int i = 0; i < 4; i++) {
+    plateau4.getCellule(i, 6 - i).placerJeton(new Jeton("rouge"));
+}
+
+System.out.println(plateau4.aAlignement("rouge"));
     }
     
 }

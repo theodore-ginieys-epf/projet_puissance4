@@ -41,5 +41,47 @@ public class PlateauDeJeu {
         }
 
         return -1;
+        
     }
+    public boolean aAlignement(String couleur) {
+
+    int[][] directions = {
+        {0, 1}, {1, 0}, {1, 1}, {1, -1}
+    };
+
+    for (int l = 0; l < 6; l++) {
+        for (int c = 0; c < 7; c++) {
+
+            for (int[] direction : directions) {
+
+                int compteur = 0;
+
+                for (int k = 0; k < 4; k++) {
+
+                    int ligne = l + k * direction[0];
+                    int colonne = c + k * direction[1];
+
+                    if (!estDansPlateau(ligne, colonne)) {
+                        break;
+                    }
+
+                    Jeton jeton = getCellule(ligne, colonne).getJeton();
+
+                    if (jeton == null
+                            || !couleur.equals(jeton.getCouleur())) {
+                        break;
+                    }
+
+                    compteur++;
+                }
+
+                if (compteur == 4) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    return false;
+}
 }
