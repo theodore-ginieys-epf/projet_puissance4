@@ -2,6 +2,7 @@ package sp4.modele;
 
 public class CelluleDeGrille {
     private Jeton jeton;
+    private boolean trouNoir = false;
 
     public CelluleDeGrille() {
         jeton = null;
@@ -10,6 +11,7 @@ public class CelluleDeGrille {
     public Jeton getJeton() {
         return jeton;
     }
+    
 
     public boolean estOccupee() {
         return jeton != null;
@@ -21,4 +23,16 @@ public class CelluleDeGrille {
         }
         this.jeton = jeton;
     }
+    public boolean aTrouNoir() {
+        return trouNoir;
+    }
+
+    public void placerTrouNoir() {
+        trouNoir = true;
+    }
+
+    public void retirerTrouNoir() {
+        trouNoir = false;
+    }
+    
 }

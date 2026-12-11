@@ -73,6 +73,11 @@ System.out.println("\nTest apres une victoire");
 
 Partie partie = new Partie("Alice", "Bob", new java.util.Random(0));
 
+for (int l = 0; l < 6; l++) {
+    for (int c = 0; c < 7; c++) {
+        partie.getPlateau().getCellule(l, c).retirerTrouNoir();
+    }
+}
 partie.poserJeton(0);
 partie.poserJeton(1);
 partie.poserJeton(0);
@@ -89,6 +94,11 @@ System.out.println("\nTest du match nul");
 
 Partie partieNulle = new Partie("Alice", "Bob", new java.util.Random(0));
 
+for (int l = 0; l < 6; l++) {
+    for (int c = 0; c < 7; c++) {
+        partieNulle.getPlateau().getCellule(l, c).retirerTrouNoir();
+    }
+}
 String[] grille = {
     "RRJJRRJ",
     "JJRRJJR",
@@ -139,6 +149,52 @@ for (int i = 0; i < 4; i++) {
 }
 
 System.out.println(plateau4.aAlignement("rouge"));
+
+System.out.println("\nTest du nombre de trous noirs");
+
+for (int graine = 0; graine < 2; graine++) {
+
+    Partie partieTrous = new Partie("Alice", "Bob",
+            new java.util.Random(graine));
+
+    int compteur = 0;
+
+    for (int l = 0; l < 6; l++) {
+        for (int c = 0; c < 7; c++) {
+            if (partieTrous.getPlateau().getCellule(l, c).aTrouNoir()) {
+                compteur++;
+            }
+        }
+    }
+
+    System.out.println("Trous noirs : " + compteur);
+}
+System.out.println("\nTest absorption trou noir");
+
+Partie partieAbsorption = new Partie("Alice", "Bob",
+        new java.util.Random(0));
+
+for (int l = 0; l < 6; l++) {
+    for (int c = 0; c < 7; c++) {
+        partieAbsorption.getPlateau().getCellule(l, c)
+                .retirerTrouNoir();
+    }
+}
+
+partieAbsorption.getPlateau().getCellule(1, 0)
+        .placerTrouNoir();
+
+for (int i = 0; i < 3; i++) {
+    System.out.println(partieAbsorption.poserJeton(0));
+
+    MainConsole.afficherPlateau(partieAbsorption.getPlateau());
+
+    System.out.println("Reserve rouge : "
+            + partieAbsorption.getJoueur("rouge").getNombreJetons());
+
+    System.out.println("Reserve jaune : "
+            + partieAbsorption.getJoueur("jaune").getNombreJetons());
+}
     }
     
 }

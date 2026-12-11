@@ -25,6 +25,7 @@ public class Partie {
         } else {
             joueurCourant = jaune;
         }
+        placerEffets(hasard);
     }
 
     public PlateauDeJeu getPlateau() {
@@ -75,11 +76,14 @@ public class Partie {
 
         Jeton jeton = joueurCourant.retirerJetonReserve();
 
-        plateau.getCellule(ligne, colonne).placerJeton(jeton);
+if (plateau.getCellule(ligne, colonne).aTrouNoir()) {
+    plateau.getCellule(ligne, colonne).retirerTrouNoir();
+} else {
+    plateau.getCellule(ligne, colonne).placerJeton(jeton);
+}
 
-        terminerTour();
-
-        return true;
+terminerTour();
+return true;
     }
 
     public boolean peutJouer(Joueur joueur) {
@@ -129,4 +133,17 @@ public class Partie {
             etat = "nulle";
         }
     }
+    private void placerEffets(Random hasard) {
+    int compteur = 0;
+
+    while (compteur < 5) {
+        int ligne = hasard.nextInt(6);
+        int colonne = hasard.nextInt(7);
+
+        if (!plateau.getCellule(ligne, colonne).aTrouNoir()) {
+            plateau.getCellule(ligne, colonne).placerTrouNoir();
+            compteur++;
+        }
+    }
+}
 }

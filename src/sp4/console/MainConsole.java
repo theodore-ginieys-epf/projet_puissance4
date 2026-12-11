@@ -15,9 +15,11 @@ public class MainConsole {
 
                 Jeton jeton = plateau.getCellule(l, c).getJeton();
 
-                if (jeton == null) {
-                    System.out.print(". ");
-                } else if (jeton.getCouleur().equals("rouge")) {
+               if (plateau.getCellule(l, c).aTrouNoir()) {
+    System.out.print("@ ");
+} else if (jeton == null) {
+    System.out.print(". ");
+} else if (jeton.getCouleur().equals("rouge")) {
                     System.out.print("R ");
                 } else {
                     System.out.print("J ");
@@ -58,9 +60,24 @@ public class MainConsole {
 
                 if (colonne < 1 || colonne > 7) {
                     System.out.println("Colonne invalide.");
-                } else if (!partie.poserJeton(colonne - 1)) {
-                    System.out.println("Coup refuse.");
-                }
+                } 
+                else {
+    int ligne = partie.getPlateau()
+            .trouverLigneDisponible(colonne - 1);
+
+    boolean trouNoir = false;
+
+    if (ligne != -1) {
+        trouNoir = partie.getPlateau()
+                .getCellule(ligne, colonne - 1).aTrouNoir();
+    }
+
+    if (!partie.poserJeton(colonne - 1)) {
+        System.out.println("Coup refuse.");
+    } else if (trouNoir) {
+        System.out.println("Jeton absorbe par un trou noir !");
+    }
+}
 
             } catch (NumberFormatException e) {
                 System.out.println("Saisie invalide.");
