@@ -195,6 +195,69 @@ for (int i = 0; i < 3; i++) {
     System.out.println("Reserve jaune : "
             + partieAbsorption.getJoueur("jaune").getNombreJetons());
 }
+System.out.println("=== TESTS JALON 4 ===");
+
+for (int essai = 0; essai < 2; essai++) {
+
+    Partie partieJ4 = new Partie("Alice", "Bob",
+            new java.util.Random(0));
+
+    PlateauDeJeu plateauJ4 = partieJ4.getPlateau();
+
+    for (int l = 0; l < 6; l++) {
+        for (int c = 0; c < 7; c++) {
+            plateauJ4.getCellule(l, c).retirerTrouNoir();
+        }
+    }
+
+    String[] grilleJ4 = {
+        "JJJR...",
+        "RRRJ...",
+        "...R...",
+        ".......",
+        ".......",
+        "......."
+    };
+
+    for (int l = 0; l < 6; l++) {
+        for (int c = 0; c < 7; c++) {
+
+            if (grilleJ4[l].charAt(c) == 'R') {
+                plateauJ4.getCellule(l, c).placerJeton(
+                    partieJ4.getJoueur("rouge").retirerJetonReserve());
+            }
+
+            if (grilleJ4[l].charAt(c) == 'J') {
+                plateauJ4.getCellule(l, c).placerJeton(
+                    partieJ4.getJoueur("jaune").retirerJetonReserve());
+            }
+        }
+    }
+
+    if (essai == 0) {
+
+        System.out.println("Test recuperation et tassement");
+
+        sp4.console.MainConsole.afficherPlateau(plateauJ4);
+
+        System.out.println(partieJ4.recupererJeton(0, 3));
+
+        sp4.console.MainConsole.afficherPlateau(plateauJ4);
+
+        System.out.println(partieJ4.getEtat());
+        System.out.println(partieJ4.getGagnant().getCouleur());
+        System.out.println(partieJ4.getJoueur("rouge").getNombreJetons());
+
+    } else {
+
+        System.out.println("Test recuperation adverse");
+
+        System.out.println(partieJ4.recupererJeton(0, 0));
+        System.out.println(partieJ4.getJoueurCourant().getCouleur());
+        System.out.println(partieJ4.getJoueur("rouge").getNombreJetons());
+        System.out.println(plateauJ4.getCellule(0, 0).getJeton().getCouleur());
+    }
+}
     }
     
 }

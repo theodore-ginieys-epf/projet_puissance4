@@ -88,18 +88,29 @@ return true;
 
     public boolean peutJouer(Joueur joueur) {
 
-        if (joueur.getNombreJetons() == 0) {
-            return false;
-        }
-
+    if (joueur.getNombreJetons() > 0) {
         for (int c = 0; c < 7; c++) {
             if (plateau.trouverLigneDisponible(c) != -1) {
                 return true;
             }
         }
-
-        return false;
     }
+
+    for (int l = 0; l < 6; l++) {
+        for (int c = 0; c < 7; c++) {
+
+            Jeton jeton = plateau.getCellule(l, c).getJeton();
+
+            if (jeton != null) {
+                if (jeton.getCouleur().equals(joueur.getCouleur())) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    return false;
+}
 
     private void terminerTour() {
 
@@ -145,5 +156,31 @@ return true;
             compteur++;
         }
     }
+}
+    public boolean recupererJeton(int ligne, int colonne) {
+
+    if (!etat.equals("en cours")) {
+        return false;
+    }
+
+    if (!plateau.estDansPlateau(ligne, colonne)) {
+        return false;
+    }
+
+    Jeton jeton = plateau.getCellule(ligne, colonne).getJeton();
+
+    if (jeton == null) {
+        return false;
+    }
+
+    if (!jeton.getCouleur().equals(joueurCourant.getCouleur())) {
+        return false;
+    }
+
+    jeton = plateau.retirerJetonEtTasser(ligne, colonne);
+    joueurCourant.remettreEnReserve(jeton);
+
+    terminerTour();
+    return true;
 }
 }

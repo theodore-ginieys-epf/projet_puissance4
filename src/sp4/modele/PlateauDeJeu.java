@@ -84,4 +84,27 @@ public class PlateauDeJeu {
 
     return false;
 }
+    public Jeton retirerJetonEtTasser(int ligne, int colonne) {
+
+    if (!estDansPlateau(ligne, colonne)) {
+        return null;
+    }
+
+    if (!getCellule(ligne, colonne).estOccupee()) {
+        return null;
+    }
+
+    Jeton jetonRetire = getCellule(ligne, colonne).retirerJeton();
+
+    for (int l = ligne; l < 5; l++) {
+
+        Jeton jetonDessus = getCellule(l + 1, colonne).retirerJeton();
+
+        if (jetonDessus != null) {
+            getCellule(l, colonne).placerJeton(jetonDessus);
+        }
+    }
+
+    return jetonRetire;
+}
 }

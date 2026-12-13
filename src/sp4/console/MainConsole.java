@@ -34,79 +34,92 @@ public class MainConsole {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+    Scanner sc = new Scanner(System.in);
 
-        System.out.print("Nom du joueur rouge : ");
-        String rouge = sc.nextLine();
+    System.out.print("Nom du joueur rouge : ");
+    String rouge = sc.nextLine();
 
-        System.out.print("Nom du joueur jaune : ");
-        String jaune = sc.nextLine();
+    System.out.print("Nom du joueur jaune : ");
+    String jaune = sc.nextLine();
 
-        Partie partie = new Partie(rouge, jaune, new Random());
+    Partie partie = new Partie(rouge, jaune, new Random());
 
-        while (partie.getEtat().equals("en cours")) {
-
-            afficherPlateau(partie.getPlateau());
-
-            System.out.println("Au tour de : "
-                    + partie.getJoueurCourant().getNom());
-
-            System.out.print("Choisissez une colonne (1 a 7) : ");
-
-            String saisie = sc.nextLine();
-
-            try {
-                int colonne = Integer.parseInt(saisie);
-
-                if (colonne < 1 || colonne > 7) {
-                    System.out.println("Colonne invalide.");
-                } 
-                else {
-    int ligne = partie.getPlateau()
-            .trouverLigneDisponible(colonne - 1);
-
-    boolean trouNoir = false;
-
-    if (ligne != -1) {
-        trouNoir = partie.getPlateau()
-                .getCellule(ligne, colonne - 1).aTrouNoir();
-    }
-
-    if (!partie.poserJeton(colonne - 1)) {
-        System.out.println("Coup refuse.");
-    } else if (trouNoir) {
-        System.out.println("Jeton absorbe par un trou noir !");
-    }
-}
-
-            } catch (NumberFormatException e) {
-                System.out.println("Saisie invalide.");
-            }
-
-            System.out.println("Joueur courant : "
-                    + partie.getJoueurCourant().getCouleur());
-
-            System.out.println("Reserve rouge : "
-                    + partie.getJoueur("rouge").getNombreJetons());
-
-            System.out.println("Reserve jaune : "
-                    + partie.getJoueur("jaune").getNombreJetons());
-        }
+    while (partie.getEtat().equals("en cours")) {
 
         afficherPlateau(partie.getPlateau());
 
-        if (partie.getEtat().equals("victoire")) {
-            System.out.println("Gagnant : "
-                    + partie.getGagnant().getNom());
+        System.out.println("Au tour de : "
+                + partie.getJoueurCourant().getNom());
 
-            System.out.println("Couleur : "
-                    + partie.getGagnant().getCouleur());
-        } else {
-            System.out.println("Match nul.");
+        System.out.println("1 - Poser un jeton");
+        System.out.println("2 - Recuperer un jeton");
+
+        System.out.print("Votre choix : ");
+
+        String choix = sc.nextLine();
+
+        try {
+
+            if (choix.equals("1")) {
+
+                System.out.print("Colonne (1 a 7) : ");
+                int colonne = Integer.parseInt(sc.nextLine()) - 1;
+
+                int ligne = partie.getPlateau()
+                        .trouverLigneDisponible(colonne);
+
+                boolean trouNoir = false;
+
+                if (ligne != -1) {
+                    trouNoir = partie.getPlateau()
+                            .getCellule(ligne, colonne).aTrouNoir();
+                }
+
+                if (!partie.poserJeton(colonne)) {
+                    System.out.println("Coup refuse.");
+                } else if (trouNoir) {
+                    System.out.println("Jeton absorbe par un trou noir !");
+                }
+
+            } else if (choix.equals("2")) {
+
+                System.out.print("Ligne (1 a 6) : ");
+                int ligne = Integer.parseInt(sc.nextLine()) - 1;
+
+                System.out.print("Colonne (1 a 7) : ");
+                int colonne = Integer.parseInt(sc.nextLine()) - 1;
+
+                if (!partie.recupererJeton(ligne, colonne)) {
+                    System.out.println("Recuperation refusee.");
+                }
+
+            } else {
+                System.out.println("Choix invalide.");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Saisie invalide.");
         }
 
-        sc.close();
-        
-     
+        System.out.println("Reserve rouge : "
+                + partie.getJoueur("rouge").getNombreJetons());
+
+        System.out.println("Reserve jaune : "
+                + partie.getJoueur("jaune").getNombreJetons());
+    }
+
+    afficherPlateau(partie.getPlateau());
+
+    if (partie.getEtat().equals("victoire")) {
+        System.out.println("Gagnant : "
+                + partie.getGagnant().getNom());
+
+        System.out.println("Couleur : "
+                + partie.getGagnant().getCouleur());
+    } else {
+        System.out.println("Match nul.");
+    }
+
+    sc.close();
     }
 }

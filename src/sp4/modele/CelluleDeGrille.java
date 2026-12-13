@@ -34,5 +34,9 @@ public class CelluleDeGrille {
     public void retirerTrouNoir() {
         trouNoir = false;
     }
-    
+    public Jeton retirerJeton() {
+    Jeton ancienJeton = jeton;
+    jeton = null;
+    return ancienJeton;
+}
 }
