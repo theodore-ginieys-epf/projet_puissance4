@@ -3,7 +3,7 @@ package sp4.modele;
 public class CelluleDeGrille {
     private Jeton jeton;
     private boolean trouNoir = false;
-
+    private boolean desintegrateur = false;
     public CelluleDeGrille() {
         jeton = null;
     }
@@ -38,5 +38,16 @@ public class CelluleDeGrille {
     Jeton ancienJeton = jeton;
     jeton = null;
     return ancienJeton;
+}
+    public boolean aDesintegrateur() {
+    return desintegrateur;
+}
+
+public void placerDesintegrateur() {
+    desintegrateur = true;
+}
+
+public void retirerDesintegrateur() {
+    desintegrateur = false;
 }
 }

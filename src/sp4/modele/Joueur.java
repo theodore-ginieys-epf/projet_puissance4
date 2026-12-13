@@ -7,6 +7,7 @@ public class Joueur {
     private String nom;
     private String couleur;
     private ArrayList<Jeton> reserve;
+    private int nombreDesintegrateurs = 0;
 
     public Joueur(String nom, String couleur) {
         this.nom = nom;
@@ -42,4 +43,17 @@ public class Joueur {
             reserve.add(jeton);
         }
     }
+    public int getNombreDesintegrateurs() {
+    return nombreDesintegrateurs;
+}
+
+public void gagnerDesintegrateur() {
+    nombreDesintegrateurs++;
+}
+
+public void depenserDesintegrateur() {
+    if (nombreDesintegrateurs > 0) {
+        nombreDesintegrateurs--;
+    }
+}
 }

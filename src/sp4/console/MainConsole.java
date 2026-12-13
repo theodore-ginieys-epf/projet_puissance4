@@ -1,4 +1,4 @@
-package sp4.console;
+    package sp4.console;
 
 import java.util.Scanner;
 import java.util.Random;
@@ -17,13 +17,15 @@ public class MainConsole {
 
                if (plateau.getCellule(l, c).aTrouNoir()) {
     System.out.print("@ ");
+} else if (jeton == null && plateau.getCellule(l, c).aDesintegrateur()) {
+    System.out.print("D ");
 } else if (jeton == null) {
     System.out.print(". ");
 } else if (jeton.getCouleur().equals("rouge")) {
-                    System.out.print("R ");
-                } else {
-                    System.out.print("J ");
-                }
+    System.out.print("R ");
+} else {
+    System.out.print("J ");
+}
             }
 
             System.out.println();
@@ -44,9 +46,9 @@ public class MainConsole {
 
     Partie partie = new Partie(rouge, jaune, new Random());
 
-    while (partie.getEtat().equals("en cours")) {
+    afficherPlateau(partie.getPlateau());
 
-        afficherPlateau(partie.getPlateau());
+    while (partie.getEtat().equals("en cours")) {
 
         System.out.println("Au tour de : "
                 + partie.getJoueurCourant().getNom());
@@ -54,8 +56,11 @@ public class MainConsole {
         System.out.println("1 - Poser un jeton");
         System.out.println("2 - Recuperer un jeton");
 
-        System.out.print("Votre choix : ");
+        if (partie.getJoueurCourant().getNombreDesintegrateurs() > 0) {
+            System.out.println("3 - Desintegrer un jeton");
+        }
 
+        System.out.print("Votre choix : ");
         String choix = sc.nextLine();
 
         try {
@@ -65,20 +70,26 @@ public class MainConsole {
                 System.out.print("Colonne (1 a 7) : ");
                 int colonne = Integer.parseInt(sc.nextLine()) - 1;
 
-                int ligne = partie.getPlateau()
-                        .trouverLigneDisponible(colonne);
+                if (colonne >= 0 && colonne < 7) {
 
-                boolean trouNoir = false;
+                    int ligne = partie.getPlateau()
+                            .trouverLigneDisponible(colonne);
 
-                if (ligne != -1) {
-                    trouNoir = partie.getPlateau()
-                            .getCellule(ligne, colonne).aTrouNoir();
-                }
+                    boolean trouNoir = false;
 
-                if (!partie.poserJeton(colonne)) {
-                    System.out.println("Coup refuse.");
-                } else if (trouNoir) {
-                    System.out.println("Jeton absorbe par un trou noir !");
+                    if (ligne != -1) {
+                        trouNoir = partie.getPlateau()
+                                .getCellule(ligne, colonne).aTrouNoir();
+                    }
+
+                    if (!partie.poserJeton(colonne)) {
+                        System.out.println("Coup refuse.");
+                    } else if (trouNoir) {
+                        System.out.println("Jeton absorbe par un trou noir !");
+                    }
+
+                } else {
+                    System.out.println("Colonne invalide.");
                 }
 
             } else if (choix.equals("2")) {
@@ -93,6 +104,19 @@ public class MainConsole {
                     System.out.println("Recuperation refusee.");
                 }
 
+            } else if (choix.equals("3")
+                    && partie.getJoueurCourant().getNombreDesintegrateurs() > 0) {
+
+                System.out.print("Ligne (1 a 6) : ");
+                int ligne = Integer.parseInt(sc.nextLine()) - 1;
+
+                System.out.print("Colonne (1 a 7) : ");
+                int colonne = Integer.parseInt(sc.nextLine()) - 1;
+
+                if (!partie.desintegrerJeton(ligne, colonne)) {
+                    System.out.println("Desintegration refusee.");
+                }
+
             } else {
                 System.out.println("Choix invalide.");
             }
@@ -101,14 +125,20 @@ public class MainConsole {
             System.out.println("Saisie invalide.");
         }
 
+        afficherPlateau(partie.getPlateau());
+
         System.out.println("Reserve rouge : "
                 + partie.getJoueur("rouge").getNombreJetons());
 
+        System.out.println("Desintegrateurs rouge : "
+                + partie.getJoueur("rouge").getNombreDesintegrateurs());
+
         System.out.println("Reserve jaune : "
                 + partie.getJoueur("jaune").getNombreJetons());
-    }
 
-    afficherPlateau(partie.getPlateau());
+        System.out.println("Desintegrateurs jaune : "
+                + partie.getJoueur("jaune").getNombreDesintegrateurs());
+    }
 
     if (partie.getEtat().equals("victoire")) {
         System.out.println("Gagnant : "
@@ -123,3 +153,4 @@ public class MainConsole {
     sc.close();
     }
 }
+  

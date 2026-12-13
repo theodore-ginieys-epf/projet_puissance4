@@ -258,6 +258,74 @@ for (int essai = 0; essai < 2; essai++) {
         System.out.println(plateauJ4.getCellule(0, 0).getJeton().getCouleur());
     }
 }
-    }
     
+System.out.println("TEST J5 - Les bonus caches");
+
+Partie partieJ5 = new Partie("Alice", "Bob", new java.util.Random(0));
+
+int nbTrous = 0;
+int nbBonus = 0;
+int nbSuperpositions = 0;
+int nbVisibles = 0;
+
+for (int l = 0; l < 6; l++) {
+    for (int c = 0; c < 7; c++) {
+
+        CelluleDeGrille cellule = partieJ5.getPlateau().getCellule(l, c);
+
+        if (cellule.aTrouNoir()) {
+            nbTrous++;
+        }
+
+        if (cellule.aDesintegrateur()) {
+            nbBonus++;
+
+            if (cellule.aTrouNoir()) {
+                nbSuperpositions++;
+            } else {
+                nbVisibles++;
+            }
+        }
+    }
+System.out.println("Trous noirs : " + nbTrous);
+System.out.println("Bonus : " + nbBonus);
+System.out.println("Superpositions : " + nbSuperpositions);
+System.out.println("D visibles : " + nbVisibles);
+
+System.out.println("TEST J5 - Collecter, refuser, puis desintegrer");
+
+Partie partieJ5bis = new Partie("Alice", "Bob", new java.util.Random(0));
+
+
+
+partieJ5bis.getPlateau().getCellule(0, 0).placerTrouNoir();
+partieJ5bis.getPlateau().getCellule(0, 0).placerDesintegrateur();
+
+partieJ5bis.poserJeton(0);
+
+System.out.println("Cellule vide : "
+        + !partieJ5bis.getPlateau().getCellule(0, 0).estOccupee());
+
+System.out.println("Stock rouge : "
+        + partieJ5bis.getJoueur("rouge").getNombreDesintegrateurs());
+
+partieJ5bis.poserJeton(1);
+
+System.out.println(partieJ5bis.desintegrerJeton(0, 0));
+System.out.println(partieJ5bis.desintegrerJeton(0, 1));
+
+System.out.println("Stock rouge : "
+        + partieJ5bis.getJoueur("rouge").getNombreDesintegrateurs());
+
+System.out.println("Reserve jaune : "
+        + partieJ5bis.getJoueur("jaune").getNombreJetons());
+
+System.out.println("Jeton jaune disparu : "
+        + !partieJ5bis.getPlateau().getCellule(0, 1).estOccupee());
+
+System.out.println("Joueur courant : "
+        + partieJ5bis.getJoueurCourant().getCouleur());
 }
+}
+}
+    

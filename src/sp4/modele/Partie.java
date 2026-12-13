@@ -56,35 +56,42 @@ public class Partie {
 
     public boolean poserJeton(int colonne) {
 
-        if (!etat.equals("en cours")) {
-            return false;
-        }
-
-        if (colonne < 0 || colonne >= 7) {
-            return false;
-        }
-
-        if (joueurCourant.getNombreJetons() == 0) {
-            return false;
-        }
-
-        int ligne = plateau.trouverLigneDisponible(colonne);
-
-        if (ligne == -1) {
-            return false;
-        }
-
-        Jeton jeton = joueurCourant.retirerJetonReserve();
-
-if (plateau.getCellule(ligne, colonne).aTrouNoir()) {
-    plateau.getCellule(ligne, colonne).retirerTrouNoir();
-} else {
-    plateau.getCellule(ligne, colonne).placerJeton(jeton);
-}
-
-terminerTour();
-return true;
+    if (!etat.equals("en cours")) {
+        return false;
     }
+
+    if (colonne < 0 || colonne >= 7) {
+        return false;
+    }
+
+    if (joueurCourant.getNombreJetons() == 0) {
+        return false;
+    }
+
+    int ligne = plateau.trouverLigneDisponible(colonne);
+
+    if (ligne == -1) {
+        return false;
+    }
+
+    Jeton jeton = joueurCourant.retirerJetonReserve();
+
+    CelluleDeGrille cellule = plateau.getCellule(ligne, colonne);
+
+    if (cellule.aDesintegrateur()) {
+        joueurCourant.gagnerDesintegrateur();
+        cellule.retirerDesintegrateur();
+    }
+
+    if (cellule.aTrouNoir()) {
+        cellule.retirerTrouNoir();
+    } else {
+        cellule.placerJeton(jeton);
+    }
+
+    terminerTour();
+    return true;
+}
 
     public boolean peutJouer(Joueur joueur) {
 
@@ -102,7 +109,13 @@ return true;
             Jeton jeton = plateau.getCellule(l, c).getJeton();
 
             if (jeton != null) {
+
                 if (jeton.getCouleur().equals(joueur.getCouleur())) {
+                    return true;
+                }
+
+                if (!jeton.getCouleur().equals(joueur.getCouleur())
+                        && joueur.getNombreDesintegrateurs() > 0) {
                     return true;
                 }
             }
@@ -111,7 +124,6 @@ return true;
 
     return false;
 }
-
     private void terminerTour() {
 
         boolean victoireRouge = plateau.aAlignement("rouge");
@@ -145,6 +157,7 @@ return true;
         }
     }
     private void placerEffets(Random hasard) {
+
     int compteur = 0;
 
     while (compteur < 5) {
@@ -156,6 +169,66 @@ return true;
             compteur++;
         }
     }
+
+    compteur = 0;
+
+    while (compteur < 2) {
+        int ligne = hasard.nextInt(6);
+        int colonne = hasard.nextInt(7);
+
+        CelluleDeGrille cellule = plateau.getCellule(ligne, colonne);
+
+        if (cellule.aTrouNoir() && !cellule.aDesintegrateur()) {
+            cellule.placerDesintegrateur();
+            compteur++;
+        }
+    }
+
+    compteur = 0;
+
+    while (compteur < 3) {
+        int ligne = hasard.nextInt(6);
+        int colonne = hasard.nextInt(7);
+
+        CelluleDeGrille cellule = plateau.getCellule(ligne, colonne);
+
+        if (!cellule.aTrouNoir() && !cellule.aDesintegrateur()) {
+            cellule.placerDesintegrateur();
+            compteur++;
+        }
+    }
+}
+    public boolean desintegrerJeton(int ligne, int colonne) {
+
+    if (!etat.equals("en cours")) {
+        return false;
+    }
+
+    if (!plateau.estDansPlateau(ligne, colonne)) {
+        return false;
+    }
+
+    if (joueurCourant.getNombreDesintegrateurs() == 0) {
+        return false;
+    }
+
+    Jeton jeton = plateau.getCellule(ligne, colonne).getJeton();
+
+    if (jeton == null) {
+        return false;
+    }
+
+    if (jeton.getCouleur().equals(joueurCourant.getCouleur())) {
+        return false;
+    }
+
+    joueurCourant.depenserDesintegrateur();
+
+    plateau.retirerJetonEtTasser(ligne, colonne);
+
+    terminerTour();
+
+    return true;
 }
     public boolean recupererJeton(int ligne, int colonne) {
 
@@ -178,9 +251,11 @@ return true;
     }
 
     jeton = plateau.retirerJetonEtTasser(ligne, colonne);
+
     joueurCourant.remettreEnReserve(jeton);
 
     terminerTour();
+
     return true;
 }
 }
